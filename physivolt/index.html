@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tissue-scale membrane voltage on published PhysiCell models</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#555; --rule:#d8d4cd; --panel:#f4f2ee;
+    --warm:#b4531f; --cool:#1f5d8c; --bg:#fff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#ececec; --muted:#a8a29a; --rule:#3a3a3a; --panel:#1e1e1e;
+           --warm:#e08a4e; --cool:#6fa8d0; --bg:#141414; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}
+  main{max-width:50rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+  h1{font-size:1.9rem;line-height:1.2;margin:0 0 .4rem;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 1.5rem}
+  hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+  h2{font-size:1.15rem;margin:2.2rem 0 .6rem}
+  p{margin:0 0 1rem}
+  figure{margin:1.5rem 0}
+  figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
+  figcaption{color:var(--muted);font-size:.86rem;margin-top:.5rem}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
+  @media (max-width:40rem){ .pair{grid-template-columns:1fr} }
+  .card{border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem;background:var(--panel)}
+  .card.ask{background:transparent;border-color:var(--warm)}
+  .card h3{margin:.1rem 0 .6rem;font-size:.98rem}
+  .card.ask h3{color:var(--warm)}
+  .card ul{margin:0;padding-left:1.1rem}
+  .card li{margin:.35rem 0;font-size:.9rem}
+  .scope{color:var(--muted);font-size:.86rem;border-top:1px solid var(--rule);padding-top:1rem;margin-top:2.5rem}
+  a{color:var(--cool)}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr;gap:.75rem;align-items:center;margin:1.5rem 0}
+  @media (max-width:40rem){ .flow{grid-template-columns:1fr} }
+  .box{border:1px solid var(--cool);border-radius:6px;padding:.9rem 1rem;background:var(--panel)}
+  .box.right{border-color:var(--warm)}
+  .box h4{margin:0 0 .4rem;font-size:.95rem;color:var(--cool)}
+  .box.right h4{color:var(--warm)}
+  .box ul{margin:0;padding-left:1rem;font-size:.86rem;color:var(--ink)}
+  .arrows{text-align:center;color:var(--muted);font-size:.8rem;line-height:1.9}
+  code{font-size:.85em;background:var(--panel);padding:.1em .35em;border-radius:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tissue-scale membrane voltage<br>on published PhysiCell models</h1>
+  <p class="sub">A note for the Institute of Health Care Engineering, TU Graz &middot; December 2026</p>
+  <hr>
+
+  <h2>What we have built</h2>
+  <p>PhysiVolt is an open add-on (BSD-3) that solves a gap-junction-coupled membrane-voltage ODE on
+  live 3D PhysiCell tumour spheroids, writes voltage back into each cell so standard rules and output
+  pick it up, and compares five explicit electrical contact architectures instead of assuming one.</p>
+
+  <p>Before adding any of that, we re-ran the models themselves: ten published, data-calibrated
+  PhysiCell and PhysiBoSS models from pinned commits, under a design fixed before the first run
+  (21 conditions, 10 seeds each, four endpoints chosen in advance, every build fix recorded, every
+  output hashed). Two needed real repair to be reproducible at all: one seeded its generator from the
+  clock, so its published runs could not be repeated; another ships a default configuration naming a
+  cell type it never defines. With our layer switched off, output is bit-identical to the published
+  model across 155 variables, so any difference is attributable to voltage.</p>
+
+  <h2>Why the wiring is a modelling choice, not a detail</h2>
+  <figure>
+    <img src="physivolt-spheroid.gif" alt="Animated cross-section of a 787-cell spheroid, with gap junctions on and off">
+    <figcaption>The same 787-cell PhysiCell spheroid, one cross-section, shown twice. Blue-ringed cells
+    are held depolarised; every other cell starts at rest. With gap junctions, depolarisation spreads
+    across the slab and decays, peaking at 2.2&nbsp;mV in the neighbours around 80&nbsp;ms. Without
+    them, nothing happens at all &mdash; exactly zero, every cell, every frame. Colour saturates at
+    2.5&nbsp;mV; cells touching a seed briefly reach about 12&nbsp;mV. Output of the native C++ sample
+    at the pinned PhysiCell commit.</figcaption>
+  </figure>
+
+  <h2>Where our models meet yours</h2>
+  <div class="flow">
+    <div class="box">
+      <h4>Your A549 in-silico 1.0</h4>
+      <ul>
+        <li>one cell, resolved to channels</li>
+        <li>hidden-Markov kinetics</li>
+        <li>channel counts from your patch-clamp</li>
+        <li>V<sub>mem</sub> tracked over the cell cycle</li>
+      </ul>
+    </div>
+    <div class="arrows">&rarr;&nbsp;a measured per-cell I&ndash;V curve<br>&larr;&nbsp;the collective result in tissue</div>
+    <div class="box right">
+      <h4>PhysiVolt</h4>
+      <ul>
+        <li>hundreds of coupled cells in 3D</li>
+        <li>gap junctions, division, death</li>
+        <li>voltage drives cycle entry</li>
+        <li>per-cell I&ndash;V curve: assumed cubic</li>
+      </ul>
+    </div>
+  </div>
+  <p><em>Your model supplies what ours assumes. Ours reaches a scale a single cell cannot.</em></p>
+
+  <h2>What we have run, and what it showed</h2>
+  <figure>
+    <img src="campaign.png" alt="Net growth per day for ten published models, and the bistability result">
+    <figcaption>Left: each dot is one condition, across ten published models and 210 seeded runs.
+    Which model you pick explains 92&nbsp;% of the variation in growth rate, which condition within it
+    7&nbsp;%, the random seed 1&nbsp;%. Each model is graded on a stated evidence ladder, from named to
+    run here. Right: same model, same rule, three starting voltage draws. Coupling collapses each
+    tumour to one collective voltage, but not the same one, and the starting majority does not predict
+    which.</figcaption>
+  </figure>
+
+  <h2>Where we are weakest, and where you are strongest</h2>
+  <p>Our per-cell current&ndash;voltage relation is a cubic chosen for convenience, not measured; yours
+  is fitted to whole-cell patch-clamp data. We also impose voltage as a static multiplier on division
+  rate, while your A549 work shows V<sub>mem</sub> oscillating across the cell cycle. If causality also
+  runs that way, a single rate factor per voltage is too simple. You are the people best placed to say
+  so, and we would rather hear it now than after a paper.</p>
+
+  <div class="pair">
+    <div class="card">
+      <h3>What we can share today</h3>
+      <ul>
+        <li>PhysiVolt itself: BSD-3, zero-dependency C++11, pinned PhysiCell commit, install script, tests</li>
+        <li>A replay viewer for offline inspection</li>
+        <li>Machine-checked Lean proofs of the bistable voltage model, with their scope stated</li>
+        <li>Our catalogue of ten published PhysiCell models and every fix each needed to build and run</li>
+      </ul>
+    </div>
+    <div class="card ask">
+      <h3>What we would like to ask</h3>
+      <ul>
+        <li>Could an A549-style channel model serve as the per-cell engine inside a tissue network?</li>
+        <li>Is a graded voltage-to-division rule defensible at all, given cycle-dependent V<sub>mem</sub>?</li>
+        <li>Do you know of tissue-level or in-vivo growth data for Kir4.1 / <code>KCNJ10</code>? We have
+            only culture data, and it is the gap that blocks a real prediction test.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="scope">Scope, stated plainly: a mathematical model on simulated geometries with a
+  machine-checked solver contract. It does not show that tumour tissue obeys these equations. One
+  mismatch: your validated model is lung adenocarcinoma, our fitted data is glioma.<br><br>
+  <a href="https://github.com/fractastical/physivolt">github.com/fractastical/physivolt</a> &middot;
+  <a href="https://github.com/fractastical/leanbio">github.com/fractastical/leanbio</a></p>
+</main>
+</body>
+</html>
