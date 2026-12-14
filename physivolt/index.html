@@ -65,6 +65,14 @@
   cell type it never defines. With our layer switched off, output is bit-identical to the published
   model across 155 variables, so any difference is attributable to voltage.</p>
 
+  <figure>
+    <img src="viewer.png" alt="The PhysiVolt replay viewer: two 3D spheroid panels side by side, with a per-cell inspector">
+    <figcaption>The replay viewer, built straight from the C++ run and readable offline: one 787-cell
+    spheroid wired two ways, with each cell's voltage trace and its electrical neighbours under both
+    wirings. Here cell 393 sits at &minus;68.294&nbsp;mV with layer-only coupling and &minus;68.467&nbsp;mV
+    in full 3D, with 6 electrical neighbours in one wiring and 12 in the other.</figcaption>
+  </figure>
+
   <h2>Why the wiring is a modelling choice, not a detail</h2>
   <figure>
     <img src="physivolt-spheroid.gif" alt="Animated cross-section of a 787-cell spheroid, with gap junctions on and off">
