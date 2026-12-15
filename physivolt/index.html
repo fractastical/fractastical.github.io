@@ -76,12 +76,14 @@
   <h2>Why the wiring is a modelling choice, not a detail</h2>
   <figure>
     <img src="physivolt-spheroid.gif" alt="Animated cross-section of a 787-cell spheroid, with gap junctions on and off">
-    <figcaption>The same 787-cell PhysiCell spheroid, one cross-section, shown twice. Blue-ringed cells
-    are held depolarised; every other cell starts at rest. With gap junctions, depolarisation spreads
-    across the slab and decays, peaking at 2.2&nbsp;mV in the neighbours around 80&nbsp;ms. Without
-    them, nothing happens at all &mdash; exactly zero, every cell, every frame. Colour saturates at
-    2.5&nbsp;mV; cells touching a seed briefly reach about 12&nbsp;mV. Output of the native C++ sample
-    at the pinned PhysiCell commit.</figcaption>
+    <figcaption>The same 787-cell PhysiCell spheroid, one cross-section, shown twice. 42 cells start
+    depolarised at &minus;38&nbsp;mV; every other cell starts at rest, &minus;70&nbsp;mV. The started
+    cells are not clamped &mdash; they relax over the 0.8&nbsp;s shown. With gap junctions the
+    depolarisation spreads: non-started cells deviate by up to 12.1&nbsp;mV and the started cells
+    settle at &minus;69.7&nbsp;mV. Without junctions no non-started cell ever changes &mdash; 0.000&nbsp;mV,
+    every cell, every frame &mdash; while the started cells still relax on their own, to
+    &minus;63.5&nbsp;mV. Colour saturates at 2.5&nbsp;mV. Output of the native C++ sample at the pinned
+    PhysiCell commit.</figcaption>
   </figure>
 
   <h2>Where our models meet yours</h2>
@@ -114,9 +116,11 @@
     <figcaption>Left: each dot is one condition, across ten published models and 210 seeded runs.
     Which model you pick explains 92&nbsp;% of the variation in growth rate, which condition within it
     7&nbsp;%, the random seed 1&nbsp;%. Each model is graded on a stated evidence ladder, from named to
-    run here. Right: same model, same rule, three starting voltage draws. Coupling collapses each
-    tumour to one collective voltage, but not the same one, and the starting majority does not predict
-    which.</figcaption>
+    run here. Right: same model, same rule, three starting voltage draws. Coupling drives
+    each tumour strongly towards one side, but not the same side, and the starting majority does not
+    predict which. It is not a clean collapse to a single voltage: draw&nbsp;1 ends mixed, 16&nbsp;%
+    of cells still depolarised at a mean of &minus;75&nbsp;mV, while draws&nbsp;2 and&nbsp;3 end at
+    100&nbsp;% and 99&nbsp;%.</figcaption>
   </figure>
 
   <h2>Where we are weakest, and where you are strongest</h2>
