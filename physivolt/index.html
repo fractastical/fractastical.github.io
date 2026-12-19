@@ -52,17 +52,26 @@
   <p class="sub">A note for the Institute of Health Care Engineering, TU Graz &middot; December 2026</p>
   <hr>
 
+  <figure>
+    <video src="physivolt-summary.mp4" controls preload="metadata" poster="campaign.png"
+           style="width:100%;border-radius:6px;background:#0c0d11"></video>
+    <figcaption>A 53-second summary: the campaign, what dominates the results, what it took to run
+    the models, and what the voltage layer does. Every figure in it is read from the result tables at
+    render time, so it cannot drift from the data.</figcaption>
+  </figure>
+
   <h2>What we have built</h2>
   <p>PhysiVolt is an open add-on (BSD-3) that solves a gap-junction-coupled membrane-voltage ODE on
   live 3D PhysiCell tumour spheroids, writes voltage back into each cell so standard rules and output
   pick it up, and compares five explicit electrical contact architectures instead of assuming one.</p>
 
-  <p>Before adding any of that, we re-ran the models themselves: ten published, data-calibrated
+  <p>Before adding any of that, we re-ran the models themselves: eleven published, data-calibrated
   PhysiCell and PhysiBoSS models from pinned commits, under a design fixed before the first run
-  (21 conditions, 10 seeds each, four endpoints chosen in advance, every build fix recorded, every
-  output hashed). Two needed real repair to be reproducible at all: one seeded its generator from the
-  clock, so its published runs could not be repeated; another ships a default configuration naming a
-  cell type it never defines. With our layer switched off, output is bit-identical to the published
+  (25 conditions, 5 or 10 seeds each, four endpoints chosen in advance, every build fix recorded,
+  every output hashed). Three needed real repair before they would run, or before they did what their
+  name said: one seeded its generator from the clock, so its published runs could not be repeated;
+  another ships a default configuration naming a cell type it never defines; a third applies one drug
+  under the name of another, which only the results revealed. With our layer switched off, output is bit-identical to the published
   model across 155 variables, so any difference is attributable to voltage.</p>
 
   <figure>
@@ -112,8 +121,8 @@
 
   <h2>What we have run, and what it showed</h2>
   <figure>
-    <img src="campaign.png" alt="Net growth per day for ten published models, and the bistability result">
-    <figcaption>Left: each dot is one condition, across ten published models and 210 seeded runs.
+    <img src="campaign.png" alt="Net growth per day for eleven published models, and the bistability result">
+    <figcaption>Left: each dot is one condition, across eleven published models and 230 seeded runs.
     Which model you pick explains 92&nbsp;% of the variation in growth rate, which condition within it
     7&nbsp;%, the random seed 1&nbsp;%. Each model is graded on a stated evidence ladder, from named to
     run here. Right: same model, same rule, three starting voltage draws. Coupling drives
@@ -137,7 +146,7 @@
         <li>PhysiVolt itself: BSD-3, zero-dependency C++11, pinned PhysiCell commit, install script, tests</li>
         <li>A replay viewer for offline inspection</li>
         <li>Machine-checked Lean proofs of the bistable voltage model, with their scope stated</li>
-        <li>Our catalogue of ten published PhysiCell models and every fix each needed to build and run</li>
+        <li>Our catalogue of eleven published PhysiCell models and every fix each needed to build and run</li>
       </ul>
     </div>
     <div class="card ask">
